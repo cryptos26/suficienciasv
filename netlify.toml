@@ -1,0 +1,35 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+[functions]
+  included_files = [
+    "templates/**",
+    "static/**",
+    "*.py",
+    "notariado.db",
+    "serviceAccountKey.json",
+    "suficienciasv-firebase-adminsdk-fbsvc-c135eb5eac.json"
+  ]
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+
+# Servir archivos estáticos directamente desde el CDN de Netlify
+[[redirects]]
+  from = "/static/*"
+  to = "/static/:splat"
+  status = 200
+
+# Todas las demás rutas son procesadas por la función Flask
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/index"
+  status = 200
