@@ -1,6 +1,7 @@
 [build]
+  command = "python -c \"import shutil, os; os.makedirs('public/static', exist_ok=True); shutil.copytree('static', 'public/static', dirs_exist_ok=True)\""
   publish = "public"
-  functions = "netlify/functions"
+  functions = "api"
 
 [build.environment]
   PYTHON_VERSION = "3.11"
@@ -10,9 +11,7 @@
     "templates/**",
     "static/**",
     "*.py",
-    "notariado.db",
-    "serviceAccountKey.json",
-    "suficienciasv-firebase-adminsdk-fbsvc-c135eb5eac.json"
+    "notariado.db"
   ]
 
 [[headers]]
@@ -22,13 +21,11 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
 
-# Servir archivos estáticos directamente desde el CDN de Netlify
 [[redirects]]
   from = "/static/*"
   to = "/static/:splat"
   status = 200
 
-# Todas las demás rutas son procesadas por la función Flask
 [[redirects]]
   from = "/*"
   to = "/.netlify/functions/index"
