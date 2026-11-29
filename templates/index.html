@@ -45,6 +45,32 @@
         </div>
     </div>
 
+    <!-- Flash Sale Banner ($5.00 Remate) -->
+    <div class="mb-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-950 via-slate-900 to-amber-950 border-2 border-red-500/50 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-red-600/30 border border-red-500 text-red-400 flex items-center justify-center shrink-0">
+                <i data-lucide="flame" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-xs font-black uppercase tracking-wider animate-pulse">🔥 Gran Remate CSJ</span>
+                    <span class="text-xs text-amber-300 font-bold">12 y 13 de Diciembre</span>
+                </div>
+                <p class="text-sm sm:text-base font-extrabold text-white mt-0.5">
+                    Acceso total a todo el simulador, casos CSJ y Minerva IA por solo <strong class="text-amber-400 text-lg sm:text-xl font-black">$5.00 USD</strong> <span class="text-xs text-slate-400 line-through">($34.99)</span>
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+            <a href="{{ url_for('comprar') }}" class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-500 hover:from-amber-400 hover:to-gold-400 text-navy-950 font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                <i data-lucide="zap" class="w-4 h-4"></i> Comprar a $5.00
+            </a>
+            <a href="{{ url_for('activar') }}" class="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl border border-slate-600 hover:bg-slate-800 text-slate-300 font-bold text-sm transition-all">
+                Activar Clave
+            </a>
+        </div>
+    </div>
+
     <!-- Hero Banner -->
     <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-blue-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8 border border-slate-700/50 relative overflow-hidden">
         <div class="relative z-10 max-w-3xl">

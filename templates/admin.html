@@ -395,7 +395,7 @@
 {% block scripts %}
 <script>
     function copySingleKey(key) {
-        const message = `¡Hola Licenciado(a)! Gracias por tu compra.\nTu clave de acceso al Simulador de Notariado CSJ es:\n\n*${key}*\n\nIngresa y actívala aquí:\nhttps://suficienciasv.vercel.app/activar\n\n*Beneficio:* Tu clave es válida para *2 dispositivos simultáneos* (ej. tu computadora y tu celular/tablet). ¡Muchos éxitos en tu preparación notarial!`;
+        const message = `¡Hola Licenciado(a)! Gracias por tu compra.\nTu clave de acceso al Simulador de Notariado CSJ es:\n\n*${key}*\n\nIngresa y actívala aquí:\nhttps://suficienciasv.onrender.com/activar\n\n*Beneficio:* Tu clave es válida para *2 dispositivos simultáneos* (ej. tu computadora y tu celular/tablet). ¡Muchos éxitos en tu preparación notarial!`;
         navigator.clipboard.writeText(message).then(() => {
             alert('¡Mensaje con clave copiado al portapapeles!\nListo para pegar en WhatsApp.');
         });
