@@ -75,7 +75,7 @@ class TestMonetizationAndLicensing(unittest.TestCase):
         data = res.get_json()
         self.assertTrue(data["success"])
         self.assertTrue(data["license_key"].startswith("NOT-VITA-"))
-        self.assertEqual(data["amount_usd"], 34.99)
+        self.assertEqual(data["amount_usd"], 5.00)
 
         # Verify device is now licensed
         lic = db.check_device_license(dev)
@@ -138,14 +138,14 @@ class TestMonetizationAndLicensing(unittest.TestCase):
         self.assertEqual(res_val.status_code, 200)
         data_val = res_val.get_json()
         self.assertTrue(data_val["valid"])
-        self.assertEqual(data_val["discount"], 5.0)
-        self.assertEqual(data_val["discounted_price"], 29.99)
+        self.assertEqual(data_val["discount"], 1.0)
+        self.assertEqual(data_val["discounted_price"], 4.00)
 
         # 2. Test validate un-registered promoter (frictionless promoter mode: auto-registers and grants discount)
         res_new_promoter = self.client.get("/api/referral/validate?code=PROMOTOR-ESPONTANEO&plan=vitalicia")
         self.assertEqual(res_new_promoter.status_code, 200)
         self.assertTrue(res_new_promoter.get_json()["valid"])
-        self.assertEqual(res_new_promoter.get_json()["discount"], 5.0)
+        self.assertEqual(res_new_promoter.get_json()["discount"], 1.0)
 
         # 3. Test empty code returns 400
         res_empty = self.client.get("/api/referral/validate?code=&plan=vitalicia")
@@ -166,8 +166,8 @@ class TestMonetizationAndLicensing(unittest.TestCase):
         self.assertEqual(res_checkout.status_code, 200)
         order_data = res_checkout.get_json()
         self.assertTrue(order_data["success"])
-        self.assertEqual(order_data["amount_usd"], 29.99)
-        self.assertEqual(order_data["discount_usd"], 5.0)
+        self.assertEqual(order_data["amount_usd"], 4.00)
+        self.assertEqual(order_data["discount_usd"], 1.0)
         self.assertEqual(order_data["referral_code"], "SUFICIENCIA-VIP")
 
         # 4. Verify Commission recorded in database for Strike payout
@@ -175,7 +175,7 @@ class TestMonetizationAndLicensing(unittest.TestCase):
         matching_comm = [c for c in commissions if c["order_id"] == order_data["order_id"]]
         self.assertEqual(len(matching_comm), 1, "Must record exactly 1 commission for the order")
         comm = matching_comm[0]
-        self.assertEqual(comm["amount_usd"], 5.0, "Vitalicia plan gives $5.00 USD commission")
+        self.assertEqual(comm["amount_usd"], 5.0)
         self.assertEqual(comm["strike_handle"], "miltonrb")
         self.assertEqual(comm["status"], "PENDIENTE")
 

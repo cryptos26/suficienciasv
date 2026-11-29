@@ -23,8 +23,8 @@ WOMPI_ENABLED = False
 WOMPI_PAYMENT_LINK = os.environ.get("PAYMENT_WOMPI_LINK", "")
 
 # Configuración de Cuenta Regresiva al Examen Oficial CSJ
-EXAM_TARGET_DATE = os.environ.get("EXAM_TARGET_DATE", "2026-11-22T08:00:00")
-EXAM_DATE_LABEL = "22 de Noviembre, 2026"
+EXAM_TARGET_DATE = os.environ.get("EXAM_TARGET_DATE", "2026-12-12T08:00:00")
+EXAM_DATE_LABEL = os.environ.get("EXAM_DATE_LABEL", "12 y 13 de Diciembre, 2026")
 
 # Cuentas bancarias verificadas (Únicamente Banco Agrícola)
 BANK_ACCOUNTS = [
@@ -40,33 +40,33 @@ BANK_ACCOUNTS = [
 
 PLANS = {
     "30_dias": {
-        "name": "Plan 30 Días (Repaso Final)",
-        "price_usd": 19.99,
+        "name": "Plan 30 Días (Remate Relámpago)",
+        "price_usd": 5.00,
         "duration_days": 30,
-        "badge": "Repaso Final",
-        "description": "Repaso intensivo final para el mes previo a la prueba CSJ."
+        "badge": "🔥 Remate $5.00",
+        "description": "Repaso intensivo final para la prueba CSJ del 12 y 13 de diciembre."
     },
     "vitalicia": {
-        "name": "Acceso Completo Convocatoria CSJ 2026 (Pago Único)",
-        "price_usd": 34.99,
+        "name": "Acceso Completo Convocatoria CSJ 2026 (Remate)",
+        "price_usd": 5.00,
         "duration_days": -1,
-        "badge": "Pase Convocatoria CSJ 2026",
-        "description": "Acceso total sin mensualidades durante todo el ciclo de preparación para la prueba oficial de la Corte Suprema de Justicia 2026 y hasta la publicación de resultados."
+        "badge": "🔥 Remate CSJ 2026 ($5.00)",
+        "description": "Acceso total sin restricciones para los exámenes oficiales de la Corte Suprema de Justicia del 12 y 13 de diciembre de 2026."
     },
     # Alias de compatibilidad
     "60_dias": {
-        "name": "Acceso Completo Convocatoria CSJ 2026 (Pago Único)",
-        "price_usd": 34.99,
+        "name": "Acceso Completo Convocatoria CSJ 2026 (Remate)",
+        "price_usd": 5.00,
         "duration_days": -1,
-        "badge": "Pase Convocatoria CSJ 2026",
-        "description": "Acceso total sin mensualidades durante todo el ciclo de preparación para la prueba oficial de la Corte Suprema de Justicia 2026 y hasta la publicación de resultados."
+        "badge": "🔥 Remate CSJ 2026 ($5.00)",
+        "description": "Acceso total sin restricciones para los exámenes oficiales de la Corte Suprema de Justicia del 12 y 13 de diciembre de 2026."
     },
     "90_dias": {
-        "name": "Acceso Completo Convocatoria CSJ 2026 (Pago Único)",
-        "price_usd": 34.99,
+        "name": "Acceso Completo Convocatoria CSJ 2026 (Remate)",
+        "price_usd": 5.00,
         "duration_days": -1,
-        "badge": "Pase Convocatoria CSJ 2026",
-        "description": "Acceso total sin mensualidades durante todo el ciclo de preparación para la prueba oficial de la Corte Suprema de Justicia 2026 y hasta la publicación de resultados."
+        "badge": "🔥 Remate CSJ 2026 ($5.00)",
+        "description": "Acceso total sin restricciones para los exámenes oficiales de la Corte Suprema de Justicia del 12 y 13 de diciembre de 2026."
     }
 }
 

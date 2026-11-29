@@ -36,8 +36,8 @@ db.init_db()
 @app.context_processor
 def inject_global_data():
     return {
-        "exam_target_date": getattr(payment_config, "EXAM_TARGET_DATE", "2026-11-22T08:00:00"),
-        "exam_date_label": getattr(payment_config, "EXAM_DATE_LABEL", "22 de Noviembre, 2026"),
+        "exam_target_date": getattr(payment_config, "EXAM_TARGET_DATE", "2026-12-12T08:00:00"),
+        "exam_date_label": getattr(payment_config, "EXAM_DATE_LABEL", "12 y 13 de Diciembre, 2026"),
         "plans": payment_config.PLANS,
         "bank_accounts": payment_config.BANK_ACCOUNTS
     }
@@ -362,8 +362,8 @@ def api_referral_validate():
         return jsonify({"valid": False, "error": "El código colegiado no existe o no está activo."}), 404
 
     discount = 5.0 if plan in ["vitalicia", "90_dias"] else 3.0
-    prices = {"30_dias": 19.99, "90_dias": 34.99, "vitalicia": 34.99}
-    base_price = prices.get(plan, 34.99)
+    prices = {k: v.get("price_usd", 5.00) for k, v in payment_config.PLANS.items()}
+    base_price = prices.get(plan, 5.00)
     discounted = max(0.0, round(base_price - discount, 2))
 
     return jsonify({
@@ -438,18 +438,14 @@ def api_checkout_process():
     if not client_device_id:
         return jsonify({"success": False, "error": "No se pudo identificar el dispositivo del comprador."}), 400
 
-    prices = {
-        "30_dias": 19.99,
-        "90_dias": 34.99,
-        "vitalicia": 34.99
-    }
+    prices = {k: v.get("price_usd", 5.00) for k, v in payment_config.PLANS.items()}
     durations = {
         "30_dias": 30,
         "90_dias": 90,
         "vitalicia": -1
     }
 
-    amount = prices.get(plan_type, 34.99)
+    amount = prices.get(plan_type, 5.00)
     duration = durations.get(plan_type, -1)
 
     # Check for Ambassador Referral Code & apply discount
