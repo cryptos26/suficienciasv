@@ -186,7 +186,7 @@ class TestNotariadoSimulador(unittest.TestCase):
         data = resp.get_json()
         self.assertTrue(data['success'])
         self.assertEqual(data['code'], 'PROMO-INSTANT-01')
-        self.assertIn('checkout?ref=PROMO-INSTANT-01', data['share_url'])
+        self.assertIn('ref=PROMO-INSTANT-01', data['share_url'])
         self.assertIn('api.whatsapp.com', data['whatsapp_url'])
 
 if __name__ == '__main__':

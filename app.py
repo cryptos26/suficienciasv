@@ -429,7 +429,7 @@ def api_ambassadors_quick_link():
         )
         existing = db.get_ambassador(clean_code)
 
-    share_url = f"https://suficienciasv.vercel.app/checkout?ref={clean_code}"
+    share_url = f"https://suficienciasv.onrender.com/comprar?ref={clean_code}"
     wa_msg = (
         f"¡Hola colega! Te comparto un descuento exclusivo de $5.00 USD para el Simulador Notariado CSJ 2026. "
         f"Usa mi código de colega *{clean_code}* o ingresa directamente aquí:\n{share_url}\n"
